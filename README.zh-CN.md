@@ -12,6 +12,8 @@ CodeCoverageHub 将测试执行产生的覆盖率数据与 Git 变更关联，�
 
 本仓库是平台文档与导航入口。四个组件分别维护源码、版本与发布。Android 当前支持内部主进程 Coverage Debug，源码链路实现不代表远程 AAR 已发布、所有宿主兼容或部署已启用；不支持 Release / R8、Native、多进程或动态代码。精确边界见 [Android README](https://github.com/cx-z/JaCoCoCoverageKit/blob/main/README.zh-CN.md)。
 
+构建测试包前，请先检查 [首次试用条件](docs/getting-started.md#首次试用前)，尤其是单独获取的 iOS 构建工具与 Android 源码构建的分析依赖。
+
 ## 平台与组件仓库
 
 | 组件 | 仓库 | 职责与当前适用范围 |
@@ -73,3 +75,7 @@ flowchart LR
 四个组件独立发布，不要求版本号相同。选择兼容的 SDK、构建工具、分析引擎和服务端；GitLab 扩展还需要匹配报告协议。准确的兼容要求由各组件维护，本仓库不复制接口字段或内部实现。
 
 平台入口：[github.com/cx-z/CodeCoverageHub](https://github.com/cx-z/CodeCoverageHub)。
+
+## 许可
+
+本仓库自有内容采用 [Apache License 2.0](LICENSE)。第三方依赖及其派生组件保留各自的许可证与声明，本仓库许可证不替代这些条款。

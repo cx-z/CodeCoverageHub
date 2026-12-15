@@ -2,17 +2,13 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-CodeCoverageHub is an open-source Runtime Code Coverage platform for iOS (LLVM) and Android (JaCoCo). It connects Code Coverage Collection during Real-device Testing and Manual QA Testing with centralized Code Coverage Analysis, Web reports, and GitLab Merge Request Coverage.
+CodeCoverageHub is an open-source runtime code coverage platform for iOS (LLVM) and Android (JaCoCo). It connects coverage collected during real-device and manual QA testing with centralized analysis, Web reports, and GitLab merge request line coverage.
 
-iOS uses LLVM Source-based Code Coverage; Android uses JaCoCo for Kotlin and Java Coverage Debug apps. Git changes define Incremental Code Coverage (Diff Coverage), with Line-level Code Coverage displayed in Web reports and verified MR diffs. Test execution can happen outside an IDE coverage session; SDKs save runtime evidence locally for explicit upload.
+iOS uses LLVM Source-based Code Coverage; Android uses JaCoCo for Kotlin and Java Coverage Debug apps. The SDKs persist execution evidence outside an IDE coverage session for explicit upload. Git changes define incremental code coverage (diff coverage); the server verifies the evidence used for line-level reports.
 
-**A unified platform connecting coverage collection, analysis, and code review.**
+This repository is the documentation and navigation hub. Four independent component repositories own the implementation. Android currently targets internal main-process Coverage Debug builds; Release / R8, Native, multiple processes and dynamic code are unsupported. Source availability does not imply a published AAR, compatibility with every host or an activated deployment. See the [Android README](https://github.com/cx-z/JaCoCoCoverageKit/blob/main/README.md) for exact limits. **Go support is planned and not implemented.**
 
-CodeCoverageHub connects coverage data from test execution with Git changes. It presents line coverage in Web reports and GitLab Merge Requests so developers and testers can see whether changed code has been executed.
-
-Repositories are organized by collection technology and component responsibility. iOS / LLVM and Android / JaCoCo pipelines are currently implemented; Go services and other environments are planned. **Go support is not implemented yet.** General naming does not imply support for every language or platform.
-
-This repository provides platform documentation and navigation. The four components maintain their own source code, versions, and releases. Android currently targets internal main-process Coverage Debug builds. Implemented source pipelines do not imply remote AAR publication, compatibility with every host, or an activated deployment. Release / R8, Native, multiple processes, and dynamic code are unsupported; see the [Android README](https://github.com/cx-z/JaCoCoCoverageKit/blob/main/README.md).
+Before building a test package, check the [first-trial prerequisites](docs/getting-started.en.md#before-your-first-trial), including the separate iOS build tool and Android source-built analysis dependencies.
 
 ## Platform and component repositories
 
@@ -75,3 +71,7 @@ Start by deploying the server and registering the application project. Then inte
 The four components release independently; their version numbers do not need to match. Choose compatible SDKs, build tools, analysis engines, and server versions. The GitLab extension also needs a compatible report protocol. Each component maintains its precise compatibility requirements; this repository does not duplicate interface fields or implementation details.
 
 Platform home: [github.com/cx-z/CodeCoverageHub](https://github.com/cx-z/CodeCoverageHub).
+
+## License
+
+Original content in this repository is licensed under the [Apache License 2.0](LICENSE). Third-party dependencies and derived components retain their own licenses and notices; this license does not replace those terms.

@@ -34,7 +34,7 @@ Code Coverage Collection runs in instrumented internal test apps during Real-dev
 
 - [Platform README](https://github.com/cx-z/CodeCoverageHub/blob/main/README.md): purpose and component map; Chinese version is README.zh-CN.md.
 - [Architecture](https://github.com/cx-z/CodeCoverageHub/blob/main/docs/architecture.en.md): data flow, responsibilities and evidence boundaries.
-- [Getting started](https://github.com/cx-z/CodeCoverageHub/blob/main/docs/getting-started.en.md): deployment and integration order.
+- [Getting started](https://github.com/cx-z/CodeCoverageHub/blob/main/docs/getting-started.en.md): first-trial prerequisites, public acquisition gaps, deployment and integration order.
 - [Repository/document map](https://github.com/cx-z/CodeCoverageHub/blob/main/docs/repositories.en.md): authoritative component routes.
 - [AGENTS.md](https://github.com/cx-z/CodeCoverageHub/blob/main/AGENTS.md): coding-agent reading and operating instructions; this llms.txt is a quick understanding index.
 

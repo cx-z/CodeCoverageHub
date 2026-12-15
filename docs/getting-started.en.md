@@ -6,6 +6,19 @@
 
 This guide covers the sequence from service deployment to viewing coverage results. iOS / LLVM and Android / JaCoCo can currently be integrated; no Go service integration flow is available yet. Replace placeholder paths and identifiers with your deployment values.
 
+## Before your first trial
+
+The current integration path requires source builds and manual configuration. First establish the following prerequisites; a component version in source, a Git tag and a published release are different things.
+
+| Check | What you need before continuing |
+| --- | --- |
+| Registered application | A GitLab application repository that the server can read, a test MR and a reachable trusted-intranet server. The Hub/SDK repositories are not the application under test. |
+| iOS build tooling | Compatible `coveragectl` plus Xcode. The public LLVM SDK repository does not include coveragectl or a download/install entry for it. If you do not already have the tool, confirm availability through [SDK Issues](https://github.com/cx-z/LLVMCoverageKit/issues) before attempting the iOS end-to-end flow. |
+| Android build tooling | JDK 21, Gradle and Android SDK matching the documented toolchain, source-built AAR and helper, and matching server source. Follow [source build commands](https://github.com/cx-z/JaCoCoCoverageKit/blob/main/README.md#build-runtime-and-helper-from-source). |
+| Compatible revisions | Pin the component Git commits/tags you actually test. A server/helper source identity mismatch can disable Android analysis; do not mix an old installation with changed helper source. |
+
+After integration, prove one complete path: install one registered test Build, execute a known changed line, upload a Run, and verify that the Web report and optional MR marker match that line. Save the component revisions and sanitized reproduction steps when reporting a failure. A health check, compilation or upload receipt alone does not prove this outcome.
+
 ## 1. Prepare components and environments
 
 Use [Repositories and documentation](repositories.en.md) to select the required components and versions. The four components are not four libraries that every app must depend on. The host integrates its collection SDK, the server runs independently, and the GitLab extension is optional.

@@ -6,6 +6,19 @@
 
 本指南给出从部署服务到查看覆盖结果的顺序。当前可接入 iOS / LLVM 与 Android / JaCoCo；Go 服务尚无可用接入流程。命令中的占位路径和标识需要由部署者替换。
 
+## 首次试用前
+
+当前接入流程需要从源码构建并手动配置。先确认以下条件；源码中的版本号、Git 标签与已发布 Release 是不同状态。
+
+| 检查项 | 继续前需要具备的条件 |
+| --- | --- |
+| 业务项目 | 服务端可读取的 GitLab 业务仓库、测试 MR，以及设备可访问的可信内网服务。Hub/SDK 仓库不是被测业务项目。 |
+| iOS 构建工具 | 匹配的 `coveragectl` 与 Xcode。公开 LLVM SDK 仓库不包含 coveragectl，也没有它的下载/安装入口；尚未获得工具时，先通过 [SDK Issues](https://github.com/cx-z/LLVMCoverageKit/issues) 确认可用性，再尝试 iOS 完整接入。 |
+| Android 构建工具 | 与文档工具链匹配的 JDK 21、Gradle、Android SDK，源码构建的 AAR/helper 及匹配的服务端源码。见 [源码构建命令](https://github.com/cx-z/JaCoCoCoverageKit/blob/main/README.zh-CN.md#从源码构建运行时与分析工具)。 |
+| 兼容版本 | 固定实际验证的组件 Git 提交或标签。服务端/helper 源码身份不匹配可能使 Android 分析不可用，不要将旧安装与改动后的 helper 源码混用。 |
+
+接入后验证一个完整闭环：安装一个已注册的测试 Build，执行一条已知变更行，上传 Run，确认 Web 报告及可选的 MR 标记与该行一致。反馈问题时提供组件版本及脱敏复现步骤。健康检查、编译成功或上传回执都不能单独证明此闭环成功。
+
 ## 1. 准备组件与环境
 
 按 [仓库与文档导航](repositories.md) 选择所需组件及版本。四个组件不是 App 必须同时依赖的四个库：宿主只接入对应采集 SDK；服务端独立运行；GitLab 扩展按需安装。
