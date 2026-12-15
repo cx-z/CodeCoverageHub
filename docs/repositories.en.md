@@ -2,7 +2,7 @@
 
 [中文](repositories.md) | **English**
 
-[Platform home](../README.en.md) · [Getting started](getting-started.en.md)
+[Platform home](../README.md) · [Getting started](getting-started.en.md)
 
 ## Platform home and component documentation
 
@@ -10,7 +10,7 @@ The platform consists of the [CodeCoverageHub](https://github.com/cx-z/CodeCover
 
 | Repository | Start here | Read next |
 | --- | --- | --- |
-| [CodeCoverageHub](https://github.com/cx-z/CodeCoverageHub) | [README](../README.en.md) | [Platform architecture](architecture.en.md), [getting started](getting-started.en.md) |
+| [CodeCoverageHub](https://github.com/cx-z/CodeCoverageHub) | [README](../README.md) | [Platform architecture](architecture.en.md), [getting started](getting-started.en.md) |
 | [CodeCoverageServer](https://github.com/cx-z/CodeCoverageServer) | [README](https://github.com/cx-z/CodeCoverageServer#readme) | [Deployment](https://github.com/cx-z/CodeCoverageServer/blob/main/docs/runtime_deployment.md), [project registration](https://github.com/cx-z/CodeCoverageServer/blob/main/docs/project_registry.md), [daily workflow](https://github.com/cx-z/CodeCoverageServer/blob/main/docs/daily_workflow.md), [AI knowledge entry](https://github.com/cx-z/CodeCoverageServer/blob/main/knowledge/README.md) |
 | [GitLabCoverageExtension](https://github.com/cx-z/GitLabCoverageExtension) | [README](https://github.com/cx-z/GitLabCoverageExtension#readme) | [DOM validation](https://github.com/cx-z/GitLabCoverageExtension/blob/main/docs/dom-validation.md), [privacy](https://github.com/cx-z/GitLabCoverageExtension/blob/main/PRIVACY.md) |
 | [JaCoCoCoverageKit](https://github.com/cx-z/JaCoCoCoverageKit) | [README](https://github.com/cx-z/JaCoCoCoverageKit#readme) | [Build tools](https://github.com/cx-z/JaCoCoCoverageKit/blob/main/build_tool/README.md), [runtime SDK](https://github.com/cx-z/JaCoCoCoverageKit/blob/main/runtime/README.md), [analysis helper](https://github.com/cx-z/JaCoCoCoverageKit/blob/main/helper/README.md) |

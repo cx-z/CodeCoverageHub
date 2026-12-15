@@ -2,7 +2,7 @@
 
 **中文** | [English](repositories.en.md)
 
-[返回平台首页](../README.md) · [接入指南](getting-started.md)
+[返回平台首页](../README.zh-CN.md) · [接入指南](getting-started.md)
 
 ## 平台入口与组件文档
 
@@ -10,10 +10,10 @@
 
 | 仓库 | 首读入口 | 继续阅读 |
 | --- | --- | --- |
-| [CodeCoverageHub](https://github.com/cx-z/CodeCoverageHub) | [README](../README.md) | [平台架构](architecture.md)、[接入指南](getting-started.md) |
-| [CodeCoverageServer](https://github.com/cx-z/CodeCoverageServer) | [README](https://github.com/cx-z/CodeCoverageServer#readme) | [部署](https://github.com/cx-z/CodeCoverageServer/blob/main/docs/runtime_deployment.md)、[项目登记](https://github.com/cx-z/CodeCoverageServer/blob/main/docs/project_registry.md)、[日常流程](https://github.com/cx-z/CodeCoverageServer/blob/main/docs/daily_workflow.md)、[AI 知识入口](https://github.com/cx-z/CodeCoverageServer/blob/main/knowledge/README.md) |
-| [GitLabCoverageExtension](https://github.com/cx-z/GitLabCoverageExtension) | [README](https://github.com/cx-z/GitLabCoverageExtension#readme) | [DOM 校验](https://github.com/cx-z/GitLabCoverageExtension/blob/main/docs/dom-validation.md)、[隐私说明](https://github.com/cx-z/GitLabCoverageExtension/blob/main/PRIVACY.md) |
-| [JaCoCoCoverageKit](https://github.com/cx-z/JaCoCoCoverageKit) | [README](https://github.com/cx-z/JaCoCoCoverageKit#readme) | [构建工具](https://github.com/cx-z/JaCoCoCoverageKit/blob/main/build_tool/README.md)、[运行时 SDK](https://github.com/cx-z/JaCoCoCoverageKit/blob/main/runtime/README.md)、[分析 helper](https://github.com/cx-z/JaCoCoCoverageKit/blob/main/helper/README.md) |
+| [CodeCoverageHub](https://github.com/cx-z/CodeCoverageHub) | [README](../README.zh-CN.md) | [平台架构](architecture.md)、[接入指南](getting-started.md) |
+| [CodeCoverageServer](https://github.com/cx-z/CodeCoverageServer) | [README](https://github.com/cx-z/CodeCoverageServer/blob/main/README.zh-CN.md) | [部署](https://github.com/cx-z/CodeCoverageServer/blob/main/docs/runtime_deployment.md)、[项目登记](https://github.com/cx-z/CodeCoverageServer/blob/main/docs/project_registry.md)、[日常流程](https://github.com/cx-z/CodeCoverageServer/blob/main/docs/daily_workflow.md)、[AI 知识入口](https://github.com/cx-z/CodeCoverageServer/blob/main/knowledge/README.md) |
+| [GitLabCoverageExtension](https://github.com/cx-z/GitLabCoverageExtension) | [README](https://github.com/cx-z/GitLabCoverageExtension/blob/main/README.zh-CN.md) | [DOM 校验](https://github.com/cx-z/GitLabCoverageExtension/blob/main/docs/dom-validation.md)、[隐私说明](https://github.com/cx-z/GitLabCoverageExtension/blob/main/PRIVACY.md) |
+| [JaCoCoCoverageKit](https://github.com/cx-z/JaCoCoCoverageKit) | [README](https://github.com/cx-z/JaCoCoCoverageKit/blob/main/README.zh-CN.md) | [构建工具](https://github.com/cx-z/JaCoCoCoverageKit/blob/main/build_tool/README.md)、[运行时 SDK](https://github.com/cx-z/JaCoCoCoverageKit/blob/main/runtime/README.md)、[分析 helper](https://github.com/cx-z/JaCoCoCoverageKit/blob/main/helper/README.md) |
 | [LLVMCoverageKit](https://github.com/cx-z/LLVMCoverageKit) | [接入起步](https://github.com/cx-z/LLVMCoverageKit/blob/main/Documentation/GettingStarted.md) | [Build metadata](https://github.com/cx-z/LLVMCoverageKit/blob/main/Documentation/BuildAndMetadata.md)、[运行行为](https://github.com/cx-z/LLVMCoverageKit/blob/main/Documentation/RuntimeBehavior.md)、[排障](https://github.com/cx-z/LLVMCoverageKit/blob/main/Documentation/Troubleshooting.md) |
 
 以上链接指向各仓库 `main` 分支，适合了解当前源码。实际部署时应选择兼容版本，并查阅该版本对应的文档，而不是默认将全部 `main` 当成已发布的软件包。

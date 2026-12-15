@@ -2,7 +2,7 @@
 
 [中文](getting-started.md) | **English**
 
-[Platform home](../README.en.md) · [Architecture](architecture.en.md) · [Repository navigation](repositories.en.md)
+[Platform home](../README.md) · [Architecture](architecture.en.md) · [Repository navigation](repositories.en.md)
 
 This guide covers the sequence from service deployment to viewing coverage results. iOS / LLVM and Android / JaCoCo can currently be integrated; no Go service integration flow is available yet. Replace placeholder paths and identifiers with your deployment values.
 

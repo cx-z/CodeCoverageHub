@@ -2,7 +2,7 @@
 
 **中文** | [English](getting-started.en.md)
 
-[返回平台首页](../README.md) · [架构](architecture.md) · [仓库导航](repositories.md)
+[返回平台首页](../README.zh-CN.md) · [架构](architecture.md) · [仓库导航](repositories.md)
 
 本指南给出从部署服务到查看覆盖结果的顺序。当前可接入 iOS / LLVM 与 Android / JaCoCo；Go 服务尚无可用接入流程。命令中的占位路径和标识需要由部署者替换。
 
@@ -81,7 +81,7 @@ SDK 当前的启动与生命周期采集主要在本地发生。健康检查、�
 4. 服务端按扩展要求启用匿名只读报告访问。GitLab 访问凭证由服务端保管，扩展不需要 Token。
 5. 打开受支持 MR 的最新 diff 页面，等待身份校验和适用报告加载。
 
-目前扩展要求兼容的 API v1 / MR resolver schema 2，并有明确的 Chrome、GitLab HTTPS 和 DOM 支持范围；完整条件见 [扩展 README](https://github.com/cx-z/GitLabCoverageExtension#readme)。服务端和插件地址相同并不会自动创建项目、Cycle、Build 或报告。
+目前扩展要求兼容的 API v1 / MR resolver schema 2，并有明确的 Chrome、GitLab HTTPS 和 DOM 支持范围；完整条件见 [扩展 README](https://github.com/cx-z/GitLabCoverageExtension/blob/main/README.zh-CN.md)。服务端和插件地址相同并不会自动创建项目、Cycle、Build 或报告。
 
 ## 完成接入的检查点
 

@@ -1,0 +1,61 @@
+# CodeCoverageHub
+
+> Open-source Runtime Code Coverage platform for iOS (LLVM) and Android (JaCoCo), connecting device collection, centralized analysis, Web reports and GitLab merge request diff coverage. This repository is the documentation and navigation hub; four independent repositories own the implementation.
+
+Code Coverage Collection runs in instrumented internal test apps during Real-device Testing and Manual QA Testing, outside an IDE coverage session. SDKs persist local execution evidence for explicit upload. Centralized Code Coverage Analysis associates that evidence with fixed Git changes for Incremental Code Coverage (Diff Coverage) and Line-level Code Coverage. Coverage records execution, not business correctness.
+
+## Repository responsibilities
+
+- [CodeCoverageHub](https://github.com/cx-z/CodeCoverageHub): platform overview, architecture and integration navigation; no runtime implementation.
+- [CodeCoverageServer](https://github.com/cx-z/CodeCoverageServer): shared Python/SQLite service; project registry, Cycle/Build/Run management, ingestion, scheduling, LLVM/JaCoCo analysis, Git mapping, report storage, Web UI and read-only report APIs.
+- [LLVMCoverageKit](https://github.com/cx-z/LLVMCoverageKit): iOS LLVM Source-based Code Coverage collection, local profiles and explicit Run uploads. Swift module, SwiftPM product and CocoaPods name remain CodeCoverageKit. Host APIs require iOS/UIKit; package macOS test support is not a macOS app SDK claim.
+- [JaCoCoCoverageKit](https://github.com/cx-z/JaCoCoCoverageKit): Android JaCoCo SDK for Kotlin and Java Coverage Debug apps; build tooling, Gradle exporter, runtime AAR and analysis helper. The server invokes the helper and owns Git/history analysis and report publication.
+- [GitLabCoverageExtension](https://github.com/cx-z/GitLabCoverageExtension): Manifest V3 Chrome extension displaying server-verified coverage in supported GitLab MR diffs. It validates page/ref/line identity; it does not collect coverage, calculate reports or write to GitLab.
+
+## Architecture and data flow
+
+1. Register the application source repository, platform/engine and GitLab identity on the server. Create a Cycle from its MR.
+2. Build tools freeze Git/build identity, inject restricted upload metadata and register analysis artifacts. iOS uses coveragectl plus Xcode Archive/Mach-O/dSYM; Android uses Gradle, APK and frozen source/class bundles. coveragectl is a separate prerequisite, not bundled in the LLVM SDK repository; confirm its availability through the SDK documentation/Issues.
+3. Instrumented iOS apps capture LLVM raw profiles (or prepare same-Build indexed aggregates); Android apps capture JaCoCo exec data. Local lifecycle collection does not automatically upload.
+4. Explicit Run uploads enter durable server storage and asynchronous platform-specific analysis. LLVM and JaCoCo are separate engines selected by trusted registry configuration. A missing valid helper makes Android analysis unavailable.
+5. Analyze each Build independently. Never merge profiles/exec across Builds; historical hit inheritance requires verified source, compiler and Git mapping evidence.
+6. Server Web reports and the extension consume report evidence. Formal Build reports and current MR projections have different comparison contexts. GitLab Merge Request Coverage uses verified latest-diff identity; old Build line numbers cannot simply be reused.
+
+## Implemented scope and limits
+
+- iOS: LLVM source-based runtime collection, local persistence, explicit gzip uploads and bounded same-Build offline merge; see SDK docs for fallbacks and receipt requirements. Host integration targets internal iOS 15+ Swift apps.
+- Android: main-process internal Coverage Debug collection, durable queue and manual upload; build registration, same-Build JaCoCo analysis, conservative compiler-proven history and MR projection are implemented in source. This is not a claim of remote AAR publication, compatibility with every host or completed deployment for a reader's environment. Build the AAR/helper from source using documented versions.
+- Android Release/R8, Native, multiple processes, dynamic code, client cross-launch merging and automatic background upload are unsupported. Unknown or insufficient evidence must not become a coverage hit. Device/resource acceptance is separate from compilation and bounded verification.
+- The shared server provides project/build/run management, Web reports and read-only extension APIs for both mobile platforms. Deployment currently targets macOS and trusted intranets; project registration, valid analysis dependencies and matching real Builds/Runs remain required. A successful health check is insufficient.
+- The extension supports documented Chrome/GitLab DOM structures, not arbitrary browser or GitLab versions. Web reports can be used without the extension.
+- Go service coverage is a future direction and is not implemented. General platform naming does not imply support for other languages, hosted SaaS, CI gates or published packages.
+
+## Platform navigation
+
+- [Platform README](https://github.com/cx-z/CodeCoverageHub/blob/main/README.md): purpose and component map; Chinese version is README.zh-CN.md.
+- [Architecture](https://github.com/cx-z/CodeCoverageHub/blob/main/docs/architecture.en.md): data flow, responsibilities and evidence boundaries.
+- [Getting started](https://github.com/cx-z/CodeCoverageHub/blob/main/docs/getting-started.en.md): deployment and integration order.
+- [Repository/document map](https://github.com/cx-z/CodeCoverageHub/blob/main/docs/repositories.en.md): authoritative component routes.
+- [AGENTS.md](https://github.com/cx-z/CodeCoverageHub/blob/main/AGENTS.md): coding-agent reading and operating instructions; this llms.txt is a quick understanding index.
+
+## Component sources of truth
+
+- [Server README](https://github.com/cx-z/CodeCoverageServer/blob/main/README.md): deployment and component collaboration.
+- [Server knowledge entry](https://github.com/cx-z/CodeCoverageServer/blob/main/knowledge/README.md): read-next routing before code.
+- [Server architecture](https://github.com/cx-z/CodeCoverageServer/blob/main/knowledge/architecture.md): package ownership and dependency rules.
+- [Server analysis](https://github.com/cx-z/CodeCoverageServer/blob/main/knowledge/modules/analysis.md): LLVM, JaCoCo, history and MR projection.
+- [HTTP API](https://github.com/cx-z/CodeCoverageServer/blob/main/docs/api.md): protocol authority.
+- [Android server protocol](https://github.com/cx-z/CodeCoverageServer/blob/main/docs/android_protocol.md): registration, receipt, installed engine and analysis contracts.
+- [LLVM SDK README](https://github.com/cx-z/LLVMCoverageKit/blob/main/README.md): support scope and source dependency setup.
+- [iOS Getting Started](https://github.com/cx-z/LLVMCoverageKit/blob/main/Documentation/GettingStarted.md): host instrumentation and integration.
+- [iOS Build and Metadata](https://github.com/cx-z/LLVMCoverageKit/blob/main/Documentation/BuildAndMetadata.md): coveragectl/host/SDK responsibility split.
+- [iOS Runtime Behavior](https://github.com/cx-z/LLVMCoverageKit/blob/main/Documentation/RuntimeBehavior.md): snapshots, lifecycle and explicit uploads.
+- [iOS Offline Profile Merge](https://github.com/cx-z/LLVMCoverageKit/blob/main/Documentation/OfflineProfileMerge.md): same-Build aggregation, limits and fallbacks.
+- [Android README](https://github.com/cx-z/JaCoCoCoverageKit/blob/main/README.md): current scope, versions and unsupported cases.
+- [Android build tools](https://github.com/cx-z/JaCoCoCoverageKit/blob/main/build_tool/README.md): prepare/build/register and artifact gates.
+- [Android runtime](https://github.com/cx-z/JaCoCoCoverageKit/blob/main/runtime/README.md): local queue, main-process restriction and manual uploads.
+- [JaCoCo helper](https://github.com/cx-z/JaCoCoCoverageKit/blob/main/helper/README.md): pinned engine, installation and same-Build validation.
+- [Extension README](https://github.com/cx-z/GitLabCoverageExtension/blob/main/README.md): installation, read-only APIs and compatibility.
+- [Extension DOM validation](https://github.com/cx-z/GitLabCoverageExtension/blob/main/docs/dom-validation.md): page/ref/line identity and observed compatibility limits.
+
+Component code is the final implementation authority. Main-branch documents describe source and do not establish a released artifact or a reader's deployed state. Choose compatible revisions and consult their matching docs. Maintain this short index when responsibilities or support scope change; keep interface details in the owning component instead of duplicating them in llms-full.txt.

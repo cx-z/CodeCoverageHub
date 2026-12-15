@@ -23,7 +23,7 @@ The four components have independent versions; their version numbers need not ma
 
 - Use relative links within Hub and full GitHub URLs for other repositories.
 - Documentation must depend only on repository files and publicly accessible references. When an integration tool lacks public acquisition instructions, link to the relevant component issue tracker to clarify the prerequisite.
-- Provide Chinese `.md` and English `.en.md` versions of every document. Keep language switches, body content, diagrams, and internal navigation aligned with the selected language, and update both versions together.
+- Use English `README.md` as the default root README and `README.zh-CN.md` for Simplified Chinese. Other bilingual documents keep Chinese `.md` and English `.en.md`; `llms.txt` remains a single English index. Keep language switches, body content, diagrams, and internal navigation aligned with the selected language, and update both versions together.
 - Use GitHub-supported Mermaid diagrams and distinguish current capabilities from future directions.
 - Use generic placeholders in examples, without personal machine paths, internal project configuration, or real credentials.
 - Before submitting, check Markdown links, Mermaid structure, and `git diff --check`.

@@ -2,13 +2,15 @@
 
 [中文](architecture.md) | **English**
 
-[Platform home](../README.en.md) · [Getting started](getting-started.en.md) · [Component navigation](repositories.en.md)
+[Platform home](../README.md) · [Getting started](getting-started.en.md) · [Component navigation](repositories.en.md)
 
 ## Platform purpose
 
 CodeCoverageHub organizes coverage collection, build identity, analysis, and presentation. The current mobile pipelines use GitLab MR test cycles: register an application project, create a Cycle, build and register a Build, run tests and upload Runs, then inspect coverage for the current changes.
 
 Current implementations cover iOS / LLVM and Android / JaCoCo. Go service integration is a future direction; this document does not define a Go collection protocol or deployment design that has not been implemented.
+
+Android currently targets internal main-process Coverage Debug (primarily Kotlin, also Java). Release / R8, Native, multiple processes, and dynamic code are unsupported. Source implementation, AAR distribution, dependency installation, actual deployment, and device/resource acceptance are separate states; see [JaCoCoCoverageKit](https://github.com/cx-z/JaCoCoCoverageKit/blob/main/README.md) for exact limits.
 
 ## Components and data flow
 

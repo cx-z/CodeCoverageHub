@@ -2,13 +2,15 @@
 
 **中文** | [English](architecture.en.md)
 
-[返回平台首页](../README.md) · [接入指南](getting-started.md) · [组件导航](repositories.md)
+[返回平台首页](../README.zh-CN.md) · [接入指南](getting-started.md) · [组件导航](repositories.md)
 
 ## 平台定位
 
 CodeCoverageHub 组织覆盖率采集、构建身份、分析与展示。当前移动端链路围绕 GitLab MR 测试周期工作：注册业务项目，创建 Cycle，构建并注册 Build，执行测试并上传 Run，再查看当前变更的覆盖情况。
 
 当前实现包括 iOS / LLVM 和 Android / JaCoCo。未来计划研究 Go 服务接入；此文不定义尚未实现的 Go 采集协议或部署方案。
+
+Android 当前仅面向内部主进程 Coverage Debug（主要 Kotlin，兼容 Java）；Release / R8、Native、多进程及动态代码不在支持范围。源码实现、AAR 分发、依赖安装、真实部署与设备/资源验收分别判断，具体限制以 [JaCoCoCoverageKit](https://github.com/cx-z/JaCoCoCoverageKit/blob/main/README.zh-CN.md) 为准。
 
 ## 组件与数据流
 
