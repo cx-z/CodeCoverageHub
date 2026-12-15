@@ -1,0 +1,43 @@
+# Local editor and operating-system files
+.DS_Store
+._*
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Private configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.mobileprovision
+
+# Runtime data and generated coverage artifacts
+/runtime_root/
+/runtime/
+/config/local/
+/artifacts/
+/tmp/
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.db
+*.log
+*.profraw
+*.profdata
+*.exec
+*.ipa
+*.apk
+*.aab
+*.aar
+__pycache__/
+
+# Ignore accidental component source clones in this documentation repository
+/CodeCoverageServer/
+/JaCoCoCoverageKit/
+/LLVMCoverageKit/
+/GitLabCoverageExtension/
